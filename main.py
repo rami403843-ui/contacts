@@ -1,10 +1,22 @@
 contacts = {}
 
+def check_phone(phone):
+    parts = phone.split(".")
+    if len(parts) != 3:
+        return False
+    for part in parts:
+        if len(part) != 3 or not part.isdigit():
+            return False
+    return True
+
 def add_contact():
     name = input("Имя контакта:")
-    phone = input("Номер телефона:")
-    contacts[name] = phone
-    print(f"Контакт '{name}' добавлен")
+    phone = input("Номер телефона (формат 665.776.334):")
+    if check_phone(phone):
+        contacts[name] = phone
+        print(f"Контакт '{name}' добавлен")
+    else:
+        print("Неверный формат номера! Нужно 9 цифр через точки, например 665.776.334")
 
 def show_contacts():
     if not contacts:
@@ -23,9 +35,12 @@ def find_contact():
 def edit_contact():
     name = input("Имя контакта для изменения:")
     if name in contacts:
-        phone = input("Новый номер телефона:")
-        contacts[name] = phone
-        print(f"Контакт '{name}' изменен на номер {phone}")
+        phone = input("Новый номер телефона (формат 665.776.334):")
+        if check_phone(phone):
+            contacts[name] = phone
+            print(f"Контакт '{name}' изменен на номер {phone}")
+        else:
+            print("Неверный формат номера! Нужно 9 цифр через точки, например 665.776.334")
     else:
         print(f"Контакт '{name}' не найден")
 
@@ -47,7 +62,6 @@ def main():
         print("5. Удалить контакт")
         print("6. Выход")
         choice = input("Выберите действие:")
-
         if choice == "1":
             add_contact()
         elif choice == "2":
